@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Manajemen Dokumen & Filing SPK v12.0 Cloud Sync</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        :root {
+            --slate-primary: #334155;
+            --slate-dark: #1e293b;
+            --muted-blue: #64748b;
+            --bg-light-soft: #f8fafc;
+            --border-soft: #e2e8f0;
+        }
+
+        body {
+            background-image: url('data:image/jpeg;base64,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') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+        }
+
+        /* ================= STYLE SCREEN LOGIN ================= */
+        #loginScreen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: url('https://upload.wikimedia.org/wikipedia/commons/e/e0/Geely_Coolray_001.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        .login-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 400px;
+            padding: 2.5rem;
+        }
+
+        /* ================= STYLE DASHBOARD SYSTEM ================= */
+        #mainApp { display: none; } 
+
+        .navbar-custom {
+            background-color: #ffffff;
+            border-bottom: 1px solid var(--border-soft);
+            padding: 12px 0;
+        }
+
+        .nav-tabs .nav-link { color: var(--muted-blue); font-weight: 500; border: none; }
+        .nav-tabs .nav-link.active { color: var(--slate-dark); font-weight: 700; border-bottom: 3px solid var(--slate-primary); background: none; }
+
+        .card-custom {
+            background: #ffffff;
+            border: 1px solid var(--border-soft);
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+        }
+
+        .form-section-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+            color: var(--muted-blue);
+            margin-top: 15px;
+            margin-bottom: 10px;
+            background: #f1f5f9;
+            padding: 6px 10px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-custom-primary {
+            background-color: var(--slate-primary);
+            color: white;
+            font-weight: 500;
+            border: none;
+            border-radius: 8px;
+            padding: 9px 16px;
+        }
+        .btn-custom-primary:hover { background-color: var(--slate-dark); color: white; }
+        
+        .form-control-compact { font-size: 13px; height: 38px; border-radius: 8px; border: 1px solid #cbd5e1; }
+        
+        .live-preview-box {
+            background-color: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 12.5px;
+        }
+
+        /* LOADING INDICATOR INTERFACE */
+        .loading-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255,255,255,0.7); z-index: 9999; display: flex;
+            align-items: center; justify-content: center; font-weight: bold;
+        }
+
+        /* ================= AREA SURAT CETAK A4 DENGAN WATERMARK ================= */
+        #cetakArea {
+            display: none; width: 210mm; height: 297mm; padding: 15mm; margin: 20px auto;
+            background: white; color: #000; font-family: 'Times New Roman', Times, serif; 
+            box-sizing: border-box; position: relative; overflow: hidden;
+        }
+        
+        .watermark-container {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-30deg);
+            opacity: 0.04; width: 65%; pointer-events: none; z-index: 0;
+        }
+
+        .kop-surat { border-bottom: 3px double #000; padding-bottom: 12px; margin-bottom: 18px; position: relative; z-index: 10; }
+        .print-body-content { position: relative; z-index: 10; }
+        .box-catatan { border: 1px solid #000; padding: 10px; min-height: 100px; white-space: pre-line; }
+        .ttd-space { height: 60px; }
+
+        @media print {
+            .no-print { display: none !important; }
+            #cetakArea { 
+                display: block !important; width: 100% !important; height: auto !important; 
+                margin: 0 !important; padding: 10mm !important; 
+            }
+            body { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            .watermark-container { opacity: 0.05 !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="cloudLoading" class="loading-overlay d-none">
+    <div class="text-center card p-4 shadow border-0">
+        <div class="spinner-border text-dark mb-2" role="status"></div>
+        <div>Menyingkronkan Data Cloud Google Sheets...</div>
+    </div>
+</div>
+
+<div id="svgLogoAsset" style="display: block; position: relative; top: -20px;">
+</div>
+            <linearGradient id="gradBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#1e293b;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#475569;stop-opacity:1" />
+            </linearGradient>
+        </defs>
+        <polygon points="250,20 450,100 400,38 250,480 100,380 50,100" fill="url(#gradBlue)" />
+        <path d="M160,170 L250,110 L340,170 L340,300 L250,360 L160,300 Z" fill="none" stroke="#ffffff" stroke-width="25" stroke-linejoin="round"/>
+        <path d="M210,210 L250,180 L290,210 L290,260 L250,290 L210,260 Z" fill="#ffffff"/>
+    </svg>
+</div>
+
+<div id="loginScreen">
+    <div class="login-card">
+        <div class="text-center mb-4">
+            <div style="width: 60px; height: 60px; margin: 0 auto 15px;">
+                <script>document.write(document.getElementById('compLogo').outerHTML);</script>
+            </div>
+            <h5 class="fw-bold m-0 text-dark">Sistem Informasi Administrasi Geely</h5>
+            <small class="text-muted">Digital Filing Control System</small>
+        </div>
+        
+        <div id="loginAlert" class="alert alert-danger d-none p-2 small text-center" role="alert">
+            Username atau Password salah!
+        </div>
+
+        <form id="formLoginUtama" onsubmit="eksekusiLogin(event)">
+            <div class="mb-3">
+                <label class="form-label small fw-semibold text-secondary">Username</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-light text-muted"><i data-lucide="user" style="width:16px;"></i></span>
+                    <input type="text" id="loginUsername" class="form-control form-control-compact" placeholder="Masukkan username" required>
+                </div>
+            </div>
+            <div class="mb-4">
+                <label class="form-label small fw-semibold text-secondary">Password</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-light text-muted"><i data-lucide="lock" style="width:16px;"></i></span>
+                    <input type="password" id="loginPassword" class="form-control form-control-compact" placeholder="Masukkan password" required>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-dark w-100 fw-bold py-2">Masuk Ke Sistem</button>
+        </form>
+    </div>
+</div>
+
+
+<div id="mainApp">
+    
+    <nav class="navbar navbar-custom no-print mb-4">
+        <div class="container d-flex justify-content-between align-items-center">
+            <span class="navbar-brand fw-bold fs-6 d-flex align-items-center gap-3">
+                <div style="width: 32px; height: 32px;">
+                    <script>document.write(document.getElementById('compLogo').outerHTML);</script>
+                </div>
+                
+            </span>
+            
+            <div class="d-flex align-items-center gap-3">
+                <button class="btn btn-sm btn-light border d-flex align-items-center gap-1 text-dark" onclick="muatDataDariCloud(true)">
+                    <i data-lucide="refresh-cw" style="width:14px;"></i> Refresh Cloud Data
+                </button>
+                <div class="text-end lh-sm">
+                    <span class="d-block fw-bold small text-dark" id="displayUserAkun">User</span>
+                    <span class="badge bg-secondary" style="font-size: 9px;" id="displayRoleAkun">Role</span>
+                </div>
+                <button class="btn btn-sm btn-outline-danger d-flex align-items-center gap-1" onclick="eksekusiLogout()">
+                    <i data-lucide="log-out" style="width:14px;"></i> Keluar
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container no-print mb-5" id="mainDashboard">
+        
+        <ul class="nav nav-tabs mb-4" id="mainTabs" role="tablist">
+            <li class="nav-item">
+                <button class="nav-link active d-flex align-items-center gap-2" id="arsip-tab" data-bs-toggle="tab" data-bs-target="#panel-arsip" type="button">
+                    <i data-lucide="archive" style="width:16px;"></i> 1. Pusat Riwayat Cloud & Kontrol Arsip
+                </button>
+            </li>
+            <li class="nav-item" id="tabDatabaseMasterWrapper">
+                <button class="nav-link d-flex align-items-center gap-2" id="database-tab" data-bs-toggle="tab" data-bs-target="#panel-database" type="button">
+                    <i data-lucide="database" style="width:16px;"></i> 2. Master Database Internal (Upload CSV)
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content" id="tabContentUtama">
+            
+            <div class="tab-pane fade show active" id="panel-arsip" role="tabpanel">
+                <div class="card card-custom p-4">
+                    
+                    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 pb-3 mb-4 border-bottom">
+                        <div>
+                            <h5 class="fw-bold m-0" style="font-size:15px; color: var(--slate-dark);">Buku Kendali Arsip Global (Google Sheets Sync)</h5>
+                            <span class="text-muted" style="font-size:11px;">Data manajemen dokumen fisik terpusat multi-perangkat</span>
+                        </div>
+                        
+                        <div class="d-flex align-items-center gap-2">
+                            <button class="btn btn-sm btn-success fw-semibold d-flex align-items-center gap-1 px-3 h-100" onclick="exportToExcel()">
+                                <i data-lucide="file-spreadsheet" style="width:15px;"></i> Export to Excel
+                            </button>
+                            <button class="btn btn-sm btn-custom-primary fw-bold d-flex align-items-center gap-1 px-3 h-100 akses-admin-only" data-bs-toggle="modal" data-bs-target="#modalInputArsip">
+                                <i data-lucide="plus-circle" style="width:15px;"></i> Tambah Arsip Baru
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="row g-2 mb-3">
+                        <div class="col-md-8">
+                            <div class="input-group">
+                                <span class="input-group-text bg-light text-muted border-end-0"><i data-lucide="search" style="width:15px;"></i></span>
+                                <input type="text" id="globalSearchBar" class="form-control form-control-compact border-start-0" placeholder="Ketik No. Referensi, Nama Konsumen, Nomor SPK..." oninput="filterTabelArsip()">
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <select id="filterKategoriArsip" class="form-select form-control-compact" onchange="filterTabelArsip()">
+                                <option value="">-- Semua Jenis Kategori --</option>
+                                <option value="SPK">FILING SPK KENDARAAN</option>
+                                <option value="FBJ">FAKTUR KE BIRO JASA</option>
+                                <option value="TKL">TAGIHAN KE LEASING</option>
+                                <option value="BBJ">BPKB DARI BIRO JASA</option>
+                                <option value="SPB">STNK & PLAT DARI BIRO JASA</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle m-0" style="font-size:12.5px;" id="tabelArsipUtama">
+                            <thead class="table-light text-uppercase" style="font-size:11px; font-weight:600;">
+                                <tr>
+                                    <th>No. Referensi / Filing</th>
+                                    <th>Kategori / Deskripsi Informasi Berkas</th>
+                                    <th>Tanggal Arsip</th>
+                                    <th class="text-end">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabelArsipUtamaBody"></tbody>
+                        </table>
+                    </div>
+                    <div class="mt-3 text-end text-muted small" id="infoJumlahTampilan">Menampilkan 0 Berkas</div>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="panel-database" role="tabpanel">
+                <div class="card card-custom p-4 mb-4">
+                    <h5 class="fw-bold text-secondary mb-2" style="font-size:14px;">Upload File Database Internal (.csv)</h5>
+                    <p class="text-muted small m-0">Gunakan file ekspor CSV internal dengan urutan kolom: <strong>no_spk, tanggal_spk, type_alias, warna, vin, tahun, nama_spk, ware, sales</strong></p>
+                    
+                    <div class="row g-3 align-items-center mt-1">
+                        <div class="col-md-6">
+                            <input type="file" id="excelFileInput" class="form-control form-control-compact" accept=".csv">
+                        </div>
+                        <div class="col-md-3">
+                            <button class="btn btn-dark w-100 btn-sm h-100" onclick="prosesUploadCSV()"><i data-lucide="upload-cloud" style="width:15px;" class="me-1"></i> Sinkronisasi Data</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card card-custom p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="fw-bold text-secondary m-0" style="font-size:14px;">Isi Salinan Database Sinkron</h5>
+                        <span class="badge bg-success" id="countDatabaseMaster">0 Data</span>
+                    </div>
+                    <div class="table-responsive" style="max-height: 350px; overflow-y:auto;">
+                        <table class="table table-sm table-striped" style="font-size:12px;">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>No. SPK</th>
+                                    <th>Tgl SPK</th>
+                                    <th>Type Alias</th>
+                                    <th>Warna</th>
+                                    <th>VIN</th>
+                                    <th>Tahun</th>
+                                    <th>Nama SPK</th>
+                                    <th>Sales</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabelDatabaseMasterBody">
+                                <tr><td colspan="8" class="text-center text-muted py-3">Belum ada database sinkron.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalInputArsip" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="modalInputArsipLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content" style="border-radius:14px;">
+            <div class="modal-header bg-light">
+                <h6 class="modal-title fw-bold text-dark d-flex align-items-center gap-2" id="modalInputArsipLabel">
+                    <i data-lucide="file-plus" style="width:18px;"></i> Input Registrasi Pengarsipan Berkas Baru
+                </h6>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" onclick="resetFormulirSaja()"></button>
+            </div>
+            <form id="formGlobalArsip" onsubmit="simpanDataArsip(event)">
+                <div class="modal-body p-4" style="max-height: 75vh; overflow-y: auto;">
+                    
+                    <div class="row g-2 mb-3">
+                        <div class="col-md-6">
+                            <label class="small fw-semibold text-secondary mb-1">Kategori Layanan</label>
+                            <select class="form-select form-control-compact" id="kategori" required onchange="handleKategoriPerubahan()">
+                                <option value="" disabled selected>-- Pilih Kategori --</option>
+                                <option value="SPK">FILING SPK KENDARAAN</option>
+                                <option value="FBJ">FAKTUR KE BIRO JASA</option>
+                                <option value="TKL">TAGIHAN KE LEASING</option>
+                                <option value="BBJ">BPKB DARI BIRO JASA</option>
+                                <option value="SPB">STNK & PLAT DARI BIRO JASA</option>
+                                <option value="MANUAL">INPUT MANUAL (LAINNYA)</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="small fw-semibold text-secondary mb-1">No. Panduan / Ref (Otomatis)</label>
+                            <input type="text" class="form-control bg-light form-control-compact fw-bold" id="nomorTandaTerima" readonly placeholder="Pilih kategori...">
+                        </div>
+                    </div>
+
+                    <div class="mb-3 d-none" id="wrapperKategoriManual">
+                        <label class="small fw-semibold text-secondary mb-1">Tulis Nama Kategori Mandiri</label>
+                        <input type="text" id="kategoriManual" class="form-control form-control-compact" placeholder="Misal: LEGALITAS VENDOR">
+                    </div>
+
+                    <div id="blokFilingSPK" class="d-none">
+                        <div class="form-section-title"><i data-lucide="search" style="width: 12px;"></i> Integrasi Database SPK</div>
+                        <div class="mb-3">
+                            <label class="small text-muted mb-1">Masukkan Nomor SPK Utama</label>
+                            <div class="input-group">
+                                <input type="text" id="inputNoSPK" class="form-control form-control-compact fw-bold text-primary" placeholder="Contoh: SPK-2026-0001">
+                                <button class="btn btn-dark text-white btn-sm" type="button" onclick="cariDatabaseInternalSPK()"><i data-lucide="search" style="width:14px;"></i> Cari</button>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="small fw-bold text-success mb-1 d-flex align-items-center gap-1"><i data-lucide="eye" style="width:13px;"></i> Live Preview Atribut Data SPK:</label>
+                            <div class="live-preview-box text-muted" id="previewDataSPK">
+                                <span class="italic text-center d-block py-2">Belum ada data yang ditarik. Masukkan No. SPK lalu klik Cari.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="blokDokumenStandard">
+                        <div class="form-section-title"><i data-lucide="user" style="width:12px;"></i> Pihak I (Penyerah)</div>
+                        <div class="row g-2 mb-2">
+                            <div class="col-4"><input type="text" id="p1Nama" class="form-control form-control-compact" placeholder="Nama"></div>
+                            <div class="col-4"><input type="text" id="p1Jabatan" class="form-control form-control-compact" placeholder="Jabatan"></div>
+                            <div class="col-4"><input type="text" id="p1Perusahaan" class="form-control form-control-compact" placeholder="Perusahaan"></div>
+                        </div>
+
+                        <div class="form-section-title"><i data-lucide="user-check" style="width:12px;"></i> Pihak II (Penerima)</div>
+                        <div class="row g-2 mb-2">
+                            <div class="col-4"><input type="text" id="p2Nama" class="form-control form-control-compact" placeholder="Nama"></div>
+                            <div class="col-4"><input type="text" id="p2Jabatan" class="form-control form-control-compact" placeholder="Jabatan"></div>
+                            <div class="col-4"><input type="text" id="p2Perusahaan" class="form-control form-control-compact" placeholder="Perusahaan"></div>
+                        </div>
+
+                        <div class="form-section-title"><i data-lucide="list" style="width:12px;"></i> Rincian Item Dokumen Fisik</div>
+                        <textarea id="catatan" class="form-control text-dark mb-3" rows="3" style="font-size:13px;" placeholder="Tulis rincian nomor seri berkas, lembar kelengkapan..."></textarea>
+
+                        <div class="form-check form-switch p-2 rounded border" style="background:#f8fafc; font-size:12px; padding-left: 45px;">
+                            <input class="form-check-input" type="checkbox" id="cekKancab">
+                            <label class="form-check-label fw-semibold" for="cekKancab">Sertakan Otorisasi Kepala Cabang (3 Kolom TTD)</label>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer bg-light">
+                    <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal" onclick="resetFormulirSaja()">Batal</button>
+                    <button type="submit" class="btn btn-sm btn-custom-primary fw-bold"><i data-lucide="check-circle" style="width:15px;"></i> Validasi & Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<div id="cetakArea">
+    <div class="watermark-container">
+        <script>document.write(document.getElementById('compLogo').outerHTML);</script>
+    </div>
+
+    <div class="kop-surat d-flex align-items-center justify-content-between">
+        <div class="d-flex align-items-center gap-3">
+            <div style="width: 52px; height: 52px;">
+                <script>document.write(document.getElementById('compLogo').outerHTML);</script>
+            </div>
+            <div>
+                <strong style="font-size: 18px; font-weight:800; letter-spacing:0.5px; display:block; line-height:1.1;">GEELY</strong>
+                <small style="font-family: Arial; font-size:10px; color:#475569;">YOGYAKARTA</small>
+            </div>
+        </div>
+        <div class="text-end" style="font-size: 11px; font-family: Arial, sans-serif; line-height: 1.3;">
+            <strong>PT DYNAMIC PREMIUM AUTOMOBIL</strong><br>Jalan Magelang, KM 9.5, Tridadi, Sleman Yogyakarta
+        </div>
+    </div>
+
+    <div class="print-body-content">
+        <div class="text-center mb-3">
+    <h4 class="fw-bold m-0" style="font-size: 16px;" id="printJudulSurat">BERITA ACARA SERAH TERIMA DOKUMEN</h4>
+    <p class="fw-bold m-0 mt-1 text-uppercase text-decoration-underline" id="lblKategoriCetak" style="font-size:13px;"></p>
+</div>
+
+<div style="text-align: left; font-size:11px;" class="text-muted mt-1">
+    <p class="m-0">No. Referensi Panduan: <span id="lblNomorCetak" class="fw-bold text-dark"></span></p>
+    <p class="m-0">Tanggal: <span id="lblTanggalCetak" class="fw-bold text-dark"></span></p>
+</div>
+
+<script>
+    document.getElementById('lblTanggalCetak').innerText = new Date().toLocaleDateString('id-ID', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+    });
+</script>
+
+<script>
+    document.getElementById('lblTanggalCetak').innerText = new Date().toLocaleDateString('id-ID', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+    });
+</script>
+
+        <div id="printBlokStandard">
+            <p style="font-size:13px; line-height:1.4;">Pada hari ini, penyerahan file/dokumen fisik penting telah terlaksana dengan perincian pihak terkait sebagai berikut:</p>
+            <table class="table table-bordered border-dark" style="font-size:12.5px;">
+                <thead>
+                    <tr class="table-light border-dark text-center fw-bold">
+                        <td width="50%">PIHAK I (PENYERAH)</td>
+                        <td width="50%">PIHAK II (PENERIMA)</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Nama:</strong> <span id="lblP1Nama"></span><br><strong>Jabatan:</strong> <span id="lblP1Jabatan"></span><br><strong>Instansi:</strong> <span id="lblP1Perusahaan"></span></td>
+                        <td><strong>Nama:</strong> <span id="lblP2Nama"></span><br><strong>Jabatan:</strong> <span id="lblP2Jabatan"></span><br><strong>Instansi:</strong> <span id="lblP2Perusahaan"></span></td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="mb-3">
+                <p class="fw-bold mb-1" style="font-size: 12.5px;">Rincian Objektif Daftar Berkas:</p>
+                <div class="box-catatan" id="lblCatatan"></div>
+            </div>
+        </div>
+
+        <div id="printBlokSPK" class="d-none">
+            <p style="font-size:13px; line-height:1.4;">Lembar ini dokumen autentikasi Panduan Arsip Dokumen SPK internal yang dipetakan langsung dari database operasional:</p>
+            <table class="table table-bordered border-dark" style="font-size:13px; width:100%;">
+                <tr class="table-light"><td colspan="3" class="fw-bold">ATRIBUT ARSIP SPK INTERNAL KENDARAAN</td></tr>
+                <tr><td width="30%"><strong>Nomor SPK Utama</strong></td><td width="5%">:</td><td id="lblPrintSpkNo" class="fw-bold"></td></tr>
+                <tr><td><strong>Tanggal Dokumen SPK</strong></td><td>:</td><td id="lblPrintSpkTglSpk"></td></tr>
+                <tr><td><strong>Nama Konsumen (SPK)</strong></td><td>:</td><td id="lblPrintSpkNama" class="fw-bold"></td></tr>
+                <tr><td><strong>Nomor Rangka (VIN)</strong></td><td>:</td><td id="lblPrintSpkVin" style="font-family: monospace; font-size:14px;"></td></tr>
+                <tr><td><strong>Type Alias Unit</strong></td><td>:</td><td id="lblPrintSpkTipe"></td></tr>
+                <tr><td><strong>Atribut Warna & Tahun</strong></td><td>:</td><td id="lblPrintSpkWarnaThn"></td></tr>
+                <tr><td><strong>Gudang / Tim Sales</strong></td><td>:</td><td id="lblPrintSpkWareSales"></td></tr>
+                <tr><td><strong>Tanggal Diarsipkan</strong></td><td>:</td><td id="lblPrintSpkTglFiling"></td></tr>
+            </table>
+        </div>
+
+        <p class="mt-3" style="font-size:12.5px;">Demikian instrumen kendali administrasi ini diterbitkan untuk dipergunakan sebagaimana mestinya.</p>
+        <div class="row text-center mt-4" id="areaTandaTangan"></div>
+    </div>
+
+    <div class="text-center mt-5 no-print pt-2 border-top">
+        <button class="btn btn-sm btn-secondary px-3 me-2" onclick="kembaliKeDashboard()">Kembali</button>
+        <button class="btn btn-sm btn-dark px-4 fw-bold" onclick="window.print()">Cetak Lembar Dokumen</button>
+    </div>
+</div>
+
+<script>
+// ================= TEMPEL URL APPS SCRIPT ANDA DI SINI =================
+const URL_GOOGLE_SCRIPT = "https://script.google.com/macros/s/AKfycbw4qzV_W65k0WyQW5zBd77zUX6rO92VfhTfloI63vtALsCwF3uSrBAGHgRuwwnAA8U/exec";
+
+const DATA_USER_AKSES = {
+    "admin": { sandi: "admin123", nama: "Administrator Filing", role: "ADMIN" },
+    "spv": { sandi: "spv123", nama: "Supervisor Operasional", role: "SUPERVISOR" }
+};
+
+let currentUser = JSON.parse(sessionStorage.getItem('sesi_login_arsip')) || null;
+let masterDatabaseSPK = JSON.parse(localStorage.getItem('master_db_spk')) || [];
+let databaseHistory = []; // Sekarang ditarik dari Cloud Google Sheets
+let dataSPKTerpilihSaatIni = null;
+
+document.addEventListener("DOMContentLoaded", () => {
+    cekStatusProteksiLogin();
+    lucide.createIcons();
+});
+
+function cekStatusProteksiLogin() {
+    if (currentUser) {
+        document.getElementById("loginScreen").style.display = "none";
+        document.getElementById("mainApp").style.display = "block";
+        document.getElementById("displayUserAkun").innerText = currentUser.nama;
+        document.getElementById("displayRoleAkun").innerText = currentUser.role;
+
+        if (currentUser.role === "SUPERVISOR") {
+            document.getElementById("tabDatabaseMasterWrapper").style.display = "none";
+            document.querySelectorAll(".akses-admin-only").forEach(el => el.classList.add("d-none"));
+        } else {
+            document.getElementById("tabDatabaseMasterWrapper").style.display = "block";
+            document.querySelectorAll(".akses-admin-only").forEach(el => el.classList.remove("d-none"));
+        }
+
+        refreshTabelMaster();
+        muatDataDariCloud(false); // Ambil database cloud otomatis setelah login
+    } else {
+        document.getElementById("loginScreen").style.display = "flex";
+        document.getElementById("mainApp").style.display = "none";
+        document.getElementById("cetakArea").style.display = "none";
+    }
+}
+
+// ARUS AMBIL DATA DARI GOOGLE SHEETS
+function muatDataDariCloud(denganNotif) {
+    if(!URL_GOOGLE_SCRIPT || URL_GOOGLE_SCRIPT.includes("PASTE_URL")) {
+        if(denganNotif) alert("URL Google Script belum dikonfigurasi!");
+        return;
+    }
+    
+    document.getElementById("cloudLoading").classList.remove("d-none");
+    
+    fetch(URL_GOOGLE_SCRIPT)
+    .then(res => res.json())
+    .then(data => {
+        databaseHistory = data;
+        renderHistoryTable();
+        if(denganNotif) alert("Sinkronisasi Berhasil! Data cloud diperbarui.");
+    })
+    .catch(err => {
+        console.error(err);
+        if(denganNotif) alert("Gagal mengambil data cloud. Cek koneksi internet.");
+    })
+    .finally(() => {
+        document.getElementById("cloudLoading").classList.add("d-none");
+    });
+}
+
+function eksekusiLogin(e) {
+    e.preventDefault();
+    const uInput = document.getElementById("loginUsername").value.trim().toLowerCase();
+    const pInput = document.getElementById("loginPassword").value;
+    const alertBox = document.getElementById("loginAlert");
+
+    if (DATA_USER_AKSES[uInput] && DATA_USER_AKSES[uInput].sandi === pInput) {
+        alertBox.classList.add("d-none");
+        currentUser = {
+            username: uInput,
+            nama: DATA_USER_AKSES[uInput].nama,
+            role: DATA_USER_AKSES[uInput].role
+        };
+        sessionStorage.setItem('sesi_login_arsip', JSON.stringify(currentUser));
+        document.getElementById("loginUsername").value = "";
+        document.getElementById("loginPassword").value = "";
+        cekStatusProteksiLogin();
+    } else {
+        alertBox.classList.remove("d-none");
+    }
+}
+
+function eksekusiLogout() {
+    if(confirm("Apakah Anda yakin ingin keluar dari sistem?")) {
+        sessionStorage.removeItem('sesi_login_arsip');
+        currentUser = null;
+        cekStatusProteksiLogin();
+    }
+}
+
+function handleKategoriPerubahan() {
+    const katSelect = document.getElementById("kategori").value;
+    const wrapperManual = document.getElementById("wrapperKategoriManual");
+    const inputManual = document.getElementById("kategoriManual");
+    const blokSPK = document.getElementById("blokFilingSPK");
+    const blokStandard = document.getElementById("blokDokumenStandard");
+
+    if(katSelect === "MANUAL") {
+        wrapperManual.classList.remove("d-none");
+        inputManual.setAttribute("required", "required");
+    } else {
+        wrapperManual.classList.add("d-none");
+        inputManual.removeAttribute("required");
+    }
+
+    if(katSelect === "SPK") {
+        blokSPK.classList.remove("d-none");
+        blokStandard.classList.add("d-none");
+        document.getElementById("inputNoSPK").setAttribute("required", "required");
+        document.getElementById("p1Nama").removeAttribute("required");
+        document.getElementById("p2Nama").removeAttribute("required");
+        document.getElementById("catatan").removeAttribute("required");
+    } else {
+        blokSPK.classList.add("d-none");
+        blokStandard.classList.remove("d-none");
+        document.getElementById("inputNoSPK").removeAttribute("required");
+        document.getElementById("p1Nama").setAttribute("required", "required");
+        document.getElementById("p2Nama").setAttribute("required", "required");
+        document.getElementById("catatan").setAttribute("required", "required");
+        resetPreviewSPKBox();
+    }
+    generateNomorArsipOtomatis();
+}
+
+function generateNomorArsipOtomatis() {
+    const katSelect = document.getElementById("kategori").value;
+    const inputManual = document.getElementById("kategoriManual").value;
+    const nomorInput = document.getElementById("nomorTandaTerima");
+
+    if (!katSelect) return;
+
+    let prefix = "DOC";
+    if (katSelect && katSelect !== "MANUAL") { prefix = katSelect; } 
+    else if (katSelect === "MANUAL" && inputManual) { prefix = inputManual.trim().substring(0, 3).toUpperCase(); }
+
+    const jumlahKategoriSejenis = databaseHistory.filter(item => item.kategoriCode === katSelect).length;
+    const nomorUrutBaru = jumlahKategoriSejenis + 1;
+    const stringNomorUrut = String(nomorUrutBaru).padStart(3, '0');
+
+    const hariIni = new Date();
+    const formatTanggal = `${hariIni.getFullYear()}${String(hariIni.getMonth() + 1).padStart(2, '0')}${String(hariIni.getDate()).padStart(2, '0')}`;
+    nomorInput.value = `${prefix}/${formatTanggal}/${stringNomorUrut}`;
+}
+
+document.getElementById("kategoriManual").addEventListener("input", generateNomorArsipOtomatis);
+
+function cariDatabaseInternalSPK() {
+    const kueriNoSPK = document.getElementById("inputNoSPK").value.trim().toLowerCase();
+    const previewBox = document.getElementById("previewDataSPK");
+    
+    if(!kueriNoSPK) { alert("Masukkan No. SPK terlebih dahulu!"); return; }
+    const match = masterDatabaseSPK.find(x => x.spkNo.toLowerCase() === kueriNoSPK);
+    
+    if(match) {
+        dataSPKTerpilihSaatIni = match;
+        previewBox.className = "live-preview-box text-dark bg-light border-success p-3";
+        previewBox.innerHTML = `
+            <table class="table table-sm table-borderless m-0" style="font-size:12px;">
+                <tr><td width="35%"><b>Konsumen:</b></td><td>${match.nama}</td></tr>
+                <tr><td><b>Type Alias:</b></td><td><span class="badge bg-dark text-white">${match.tipe}</span></td></tr>
+                <tr><td><b>VIN Rangka:</b></td><td style="font-family:monospace; font-weight:bold; color:#c2410c;">${match.vin}</td></tr>
+                <tr><td><b>Warna/Tahun:</b></td><td>${match.warna} / ${match.tahun}</td></tr>
+                <tr><td><b>Ware/Sales:</b></td><td>Gudang: ${match.ware} / Sales: ${match.sales}</td></tr>
+            </table>
+        `;
+    } else {
+        dataSPKTerpilihSaatIni = null;
+        alert("Nomor SPK tidak terdaftar!");
+        resetPreviewSPKBox();
+    }
+}
+
+function resetPreviewSPKBox() {
+    dataSPKTerpilihSaatIni = null;
+    document.getElementById("previewDataSPK").className = "live-preview-box text-muted";
+    document.getElementById("previewDataSPK").innerHTML = `<span class="italic text-center d-block py-2">Belum ada data yang ditarik. Masukkan No. SPK lalu klik Cari.</span>`;
+}
+
+function resetFormulirSaja() {
+    document.getElementById("formGlobalArsip").reset();
+    resetPreviewSPKBox();
+    setTimeout(() => { handleKategoriPerubahan(); }, 200);
+}
+
+// KIRIM DATA BARU KE CLOUD GOOGLE SHEETS
+function simpanDataArsip(e) {
+    e.preventDefault();
+    if(currentUser.role !== "ADMIN") { alert("Akses Ditolak!"); return; }
+
+    const katSelect = document.getElementById("kategori").value;
+    const katManualText = document.getElementById("kategoriManual").value;
+    const nomor = document.getElementById("nomorTandaTerima").value;
+
+    let kategoriFinalText = document.getElementById("kategori").options[document.getElementById("kategori").selectedIndex].text;
+    if(katSelect === "MANUAL") { kategoriFinalText = katManualText.toUpperCase(); }
+
+    if (katSelect === "SPK" && !dataSPKTerpilihSaatIni) { alert("Wajib mencari data SPK!"); return; }
+
+    const hariIni = new Date();
+    const dataObj = {
+        id: Date.now(),
+        nomor: nomor,
+        kategoriText: kategoriFinalText,
+        kategoriCode: katSelect,
+        tanggalInputDisplay: hariIni.toLocaleDateString('id-ID', { year: 'numeric', month: 'short', day: 'numeric' }),
+        p1Nama: document.getElementById("p1Nama").value || "",
+        p1Jabatan: document.getElementById("p1Jabatan").value || "",
+        p1Perusahaan: document.getElementById("p1Perusahaan").value || "",
+        p2Nama: document.getElementById("p2Nama").value || "",
+        p2Jabatan: document.getElementById("p2Jabatan").value || "",
+        p2Perusahaan: document.getElementById("p2Perusahaan").value || "",
+        catatan: document.getElementById("catatan").value || "",
+        kancabChecked: document.getElementById("cekKancab").checked,
+        spkNo: dataSPKTerpilihSaatIni ? dataSPKTerpilihSaatIni.spkNo : "",
+        tglSpk: dataSPKTerpilihSaatIni ? dataSPKTerpilihSaatIni.tglSpk : "",
+        tipe: dataSPKTerpilihSaatIni ? dataSPKTerpilihSaatIni.tipe : "",
+        warna: dataSPKTerpilihSaatIni ? dataSPKTerpilihSaatIni.warna : "",
+        vin: dataSPKTerpilihSaatIni ? dataSPKTerpilihSaatIni.vin : "",
+        tahun: dataSPKTerpilihSaatIni ? dataSPKTerpilihSaatIni.tahun : "",
+        nama: dataSPKTerpilihSaatIni ? dataSPKTerpilihSaatIni.nama : "",
+        ware: dataSPKTerpilihSaatIni ? dataSPKTerpilihSaatIni.ware : "",
+        sales: dataSPKTerpilihSaatIni ? dataSPKTerpilihSaatIni.sales : ""
+    };
+
+    document.getElementById("cloudLoading").classList.remove("d-none");
+
+    fetch(URL_GOOGLE_SCRIPT, {
+        method: "POST",
+        body: JSON.stringify({ action: "simpan", data: dataObj })
+    })
+    .then(res => res.json())
+    .then(res => {
+        if(res.status === "sukses") {
+            const modalElement = document.getElementById('modalInputArsip');
+            const modalInstance = bootstrap.Modal.getInstance(modalElement);
+            if(modalInstance) modalInstance.hide();
+            resetFormulirSaja();
+            muatDataDariCloud(false); // Refresh otomatis tabel internal web
+            alert("Data Berhasil Disimpan ke Google Sheets Cloud!");
+        }
+    })
+    .catch(err => alert("Gagal Simpan. Cek internet/konfigurasi URL Google Script!"))
+    .finally(() => document.getElementById("cloudLoading").classList.add("d-none"));
+}
+
+function renderHistoryTable(dataSaring = null) {
+    const tbody = document.getElementById("tabelArsipUtamaBody");
+    if (!tbody) return;
+    tbody.innerHTML = "";
+    
+    // Reverse di array cloud data
+    const dataSumber = dataSaring ? dataSaring : [...databaseHistory].reverse();
+    document.getElementById("infoJumlahTampilan").innerText = `Menampilkan ${dataSumber.length} Berkas`;
+
+    if(dataSumber.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" class="text-center text-muted py-4">Tidak ada record arsip ditemukan.</td></tr>`;
+        return;
+    }
+
+    dataSumber.forEach(item => {
+        let keterangantambahan = "";
+        if(item.kategoriCode === "SPK") {
+            keterangantambahan = `<span class="fw-bold text-dark">${item.nama}</span> <br><small class="text-muted">SPK: ${item.spkNo} | Unit: ${item.tipe} | VIN: ${item.vin}</small>`;
+        } else {
+            keterangantambahan = `<span class="fw-bold text-dark">${item.kategoriText}</span> <br><small class="text-muted">Dari: ${item.p1Nama} Ke: ${item.p2Nama} | Keterangan: ${item.catatan.substring(0,60)}...</small>`;
+        }
+
+        const tombolHapusHtml = (currentUser && currentUser.role === "ADMIN") 
+            ? `<button class="btn btn-sm btn-light text-danger border p-1 px-2" onclick="hapusRecord(${item.id})" title="Hapus"><i data-lucide="trash-2" style="width:14px; height:14px;"></i></button>`
+            : '';
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+            <td><strong class="text-primary">${item.nomor}</strong></td>
+            <td>${keterangantambahan}</td>
+            <td class="text-muted" style="font-size:11.5px;">${item.tanggalInputDisplay}</td>
+            <td class="text-end">
+                <button class="btn btn-sm btn-light border p-1 px-2 me-1" onclick="bukaCetakA4(${item.id})"><i data-lucide="printer" style="width:14px; height:14px;"></i></button>
+                ${tombolHapusHtml}
+            </td>
+        `;
+        tbody.appendChild(tr);
+    });
+    lucide.createIcons();
+}
+
+function filterTabelArsip() {
+    const kueriKata = document.getElementById("globalSearchBar").value.trim().toLowerCase();
+    const saringKategori = document.getElementById("filterKategoriArsip").value;
+
+    const hasilSaring = [...databaseHistory].reverse().filter(item => {
+        const cocokKategori = saringKategori === "" || item.kategoriCode === saringKategori;
+        const cocokKata = item.nomor.toLowerCase().includes(kueriKata) ||
+                          item.kategoriText.toLowerCase().includes(kueriKata) ||
+                          (item.nama && item.nama.toLowerCase().includes(kueriKata)) ||
+                          (item.spkNo && item.spkNo.toLowerCase().includes(kueriKata)) ||
+                          (item.vin && item.vin.toLowerCase().includes(kueriKata)) ||
+                          (item.p1Nama && item.p1Nama.toLowerCase().includes(kueriKata)) ||
+                          (item.p2Nama && item.p2Nama.toLowerCase().includes(kueriKata)) ||
+                          (item.catatan && item.catatan.toLowerCase().includes(kueriKata));
+        return cocokKategori && cocokKata;
+    });
+    renderHistoryTable(hasilSaring);
+}
+
+function exportToExcel() {
+    if(databaseHistory.length === 0) { alert("Tidak ada data arsip yang bisa diekspor!"); return; }
+    let htmlMeta = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset='utf-8'/></head><body>`;
+    let formatTabel = `
+        <h3>BUKU KENDALI ARSIP GLOBAL - GEELY YOGYAKARTA</h3>
+        <table border="1" cellspacing="0" cellpadding="5">
+            <tr style="background-color:#e2e8f0; font-weight:bold;">
+                <th>No. Referensi / Filing</th><th>Kategori Dokumen</th><th>Tanggal Masuk</th><th>No. SPK</th><th>Nama Konsumen</th><th>VIN / No. Rangka</th><th>Tipe Unit</th><th>Warna</th><th>Tahun</th><th>Sales Pembuat</th><th>Pihak I (Penyerah)</th><th>Pihak II (Penerima)</th><th>Rincian Catatan / Item</th>
+            </tr>
+    `;
+    databaseHistory.forEach(x => {
+        formatTabel += `<tr><td>'${x.nomor}</td><td>${x.kategoriText}</td><td>${x.tanggalInputDisplay}</td><td>'${x.spkNo || "-"}</td><td>${x.nama || "-"}</td><td>'${x.vin || "-"}</td><td>${x.tipe || "-"}</td><td>${x.warna || "-"}</td><td>${x.tahun || "-"}</td><td>${x.sales || "-"}</td><td>${x.p1Nama || "-"}</td><td>${x.p2Nama || "-"}</td><td>${x.catatan || "-"}</td></tr>`;
+    });
+    formatTabel += `</table></body></html>`;
+    const dataDataBlob = new Blob([htmlMeta + formatTabel], { type: 'application/vnd.ms-excel' });
+    const URLObject = window.URL.createObjectURL(dataDataBlob);
+    const linkUnduh = document.createElement("a");
+    linkUnduh.href = URLObject;
+    linkUnduh.download = `Buku_Kendali_Arsip_${new Date().toISOString().slice(0,10)}.xls`;
+    document.body.appendChild(linkUnduh);
+    linkUnduh.click();
+    document.body.removeChild(linkUnduh);
+}
+
+function prosesUploadCSV() {
+    if(currentUser.role !== "ADMIN") { alert("Akses Ditolak!"); return; }
+    const fileInput = document.getElementById('excelFileInput');
+    if (fileInput.files.length === 0) { alert('Silakan pilih berkas .csv internal!'); return; }
+    const file = fileInput.files[0];
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        const text = e.target.result;
+        const baris = text.split('\n');
+        masterDatabaseSPK = []; 
+        for (let i = 1; i < baris.length; i++) {
+            if(baris[i].trim() === "") continue;
+            const kolom = baris[i].split(',');
+            if(kolom.length >= 9) {
+                masterDatabaseSPK.push({
+                    spkNo: kolom[0].trim(), tglSpk: kolom[1].trim(), tipe: kolom[2].trim(), warna: kolom[3].trim(), vin: kolom[4].trim(), tahun: kolom[5].trim(), nama: kolom[6].trim(), ware: kolom[7].trim(), sales: kolom[8].trim()
+                });
+            }
+        }
+        localStorage.setItem('master_db_spk', JSON.stringify(masterDatabaseSPK));
+        alert('Database Internal Berhasil Disinkronkan!');
+        refreshTabelMaster();
+        fileInput.value = "";
+    };
+    reader.readAsText(file);
+}
+
+function refreshTabelMaster() {
+    const tbody = document.getElementById("tabelDatabaseMasterBody");
+    const counter = document.getElementById("countDatabaseMaster");
+    if(counter) counter.innerText = `${masterDatabaseSPK.length} Data`;
+    if(!tbody || masterDatabaseSPK.length === 0) return;
+    tbody.innerHTML = "";
+    masterDatabaseSPK.forEach(item => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td><b>${item.spkNo}</b></td><td>${item.tglSpk}</td><td>${item.tipe}</td><td>${item.warna}</td><td style="font-family:monospace;">${item.vin}</td><td>${item.tahun}</td><td>${item.nama}</td><td>${item.sales}</td>`;
+        tbody.appendChild(tr);
+    });
+}
+
+function bukaCetakA4(id) {
+    const item = databaseHistory.find(x => x.id == id);
+    if(!item) return;
+
+    document.getElementById("lblKategoriCetak").innerText = item.kategoriText;
+    document.getElementById("lblNomorCetak").innerText = item.nomor;
+    const ttdRow = document.getElementById("areaTandaTangan");
+    ttdRow.innerHTML = "";
+
+    if(item.kategoriCode === "SPK") {
+        document.getElementById("printJudulSurat").innerText = "PANDUAN FILING & PENGARSIPAN DATA SPK";
+        document.getElementById("printBlokStandard").classList.add("d-none");
+        document.getElementById("printBlokSPK").classList.remove("d-none");
+
+        document.getElementById("lblPrintSpkNo").innerText = item.spkNo;
+        document.getElementById("lblPrintSpkTglSpk").innerText = item.tglSpk;
+        document.getElementById("lblPrintSpkNama").innerText = item.nama;
+        document.getElementById("lblPrintSpkVin").innerText = item.vin;
+        document.getElementById("lblPrintSpkTipe").innerText = item.tipe;
+        document.getElementById("lblPrintSpkWarnaThn").innerText = `${item.warna} / Tahun: ${item.tahun}`;
+        document.getElementById("lblPrintSpkWareSales").innerText = `Gudang: ${item.ware} / Sales: ${item.sales}`;
+        document.getElementById("lblPrintSpkTglFiling").innerText = item.tanggalInputDisplay;
+
+        ttdRow.innerHTML = `
+            <div class="col-6"><p>Petugas Administrasi Filing</p><div class="ttd-space"></div><p>( ......................... )</p></div>
+            <div class="col-6"><p>Supervisor Operational</p><div class="ttd-space"></div><p>( ......................... )</p></div>
+        `;
+    } else {
+        document.getElementById("printJudulSurat").innerText = "BERITA ACARA SERAH TERIMA DOKUMEN";
+        document.getElementById("printBlokStandard").classList.remove("d-none");
+        document.getElementById("printBlokSPK").classList.add("d-none");
+
+        document.getElementById("lblP1Nama").innerText = item.p1Nama;
+        document.getElementById("lblP1Jabatan").innerText = item.p1Jabatan;
+        document.getElementById("lblP1Perusahaan").innerText = item.p1Perusahaan;
+        document.getElementById("lblP2Nama").innerText = item.p2Nama;
+        document.getElementById("lblP2Jabatan").innerText = item.p2Jabatan;
+        document.getElementById("lblP2Perusahaan").innerText = item.p2Perusahaan;
+        document.getElementById("lblCatatan").innerText = item.catatan;
+
+        if(item.kancabChecked) {
+            ttdRow.innerHTML = `
+                <div class="col-4"><p>Pihak I (Penyerah)</p><div class="ttd-space"></div><p><u>( ${item.p1Nama} )</u></p></div>
+                <div class="col-4"><p>Mengetahui,<br>Kepala Cabang</p><div class="ttd-space"></div><p><u><b>( SUGIHARTO D. )</b></u></p></div>
+                <div class="col-4"><p>Pihak II (Penerima)</p><div class="ttd-space"></div><p><u>( ${item.p2Nama} )</u></p></div>
+            `;
+        } else {
+            ttdRow.innerHTML = `
+                <div class="col-6"><p>Pihak I (Penyerah)</p><div class="ttd-space"></div><p><u>( ${item.p1Nama} )</u></p></div>
+                <div class="col-6"><p>Pihak II (Penerima)</p><div class="ttd-space"></div><p><u>( ${item.p2Nama} )</u></p></div>
+            `;
+        }
+    }
+
+    document.getElementById("mainApp").style.display = "none";
+    document.getElementById("cetakArea").style.display = "block";
+    window.scrollTo(0,0);
+}
+
+// HAPUS RECORD DATA LANGSUNG DI CLOUD
+function hapusRecord(id) {
+    if(currentUser.role !== "ADMIN") return;
+    if(confirm("Hapus log data arsip ini secara permanen dari Cloud Google Sheets?")) {
+        document.getElementById("cloudLoading").classList.remove("d-none");
+        
+        fetch(URL_GOOGLE_SCRIPT, {
+            method: "POST",
+            body: JSON.stringify({ action: "hapus", id: id })
+        })
+        .then(res => res.json())
+        .then(res => {
+            if(res.status === "sukses") {
+                muatDataDariCloud(false);
+                alert("Data Terhapus Permanen!");
+            }
+        })
+        .catch(err => alert("Gagal menghapus data di cloud."))
+        .finally(() => document.getElementById("cloudLoading").classList.add("d-none"));
+    }
+}
+
+function kembaliKeDashboard() {
+    document.getElementById("mainApp").style.display = "block";
+    document.getElementById("cetakArea").style.display = "none";
+    cekStatusProteksiLogin();
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
